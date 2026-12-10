@@ -1,72 +1,34 @@
-**Credit Card Fraud Detection**
-**📌 Overview**
+# Credit Card Fraud Detection
 
-This project focuses on detecting fraudulent credit card transactions using machine learning techniques. It analyzes transaction patterns to identify anomalies and prevent financial fraud.
+An imbalanced binary-classification project using anonymized credit-card transactions. The objective is to identify suspicious transactions while understanding the trade-off between catching fraud and creating false alarms.
 
-**🎯 Problem Statement**
+## Notebooks
 
-Credit card fraud is a major issue due to highly imbalanced data where fraudulent transactions are rare.
-The goal is to:
+- [Original notebook](Credit%20Card%20Fraud%20Detection.ipynb): initial experiments with Logistic Regression, Random Forest, SMOTE, and Isolation Forest.
+- [Improved evaluation notebook](Fraud_Detection_Imbalanced_Evaluation.ipynb): leakage-aware train/test workflow, SMOTE confined to training, class-weighted Random Forest comparison, precision-recall analysis, validation-based threshold selection, and final holdout evaluation.
 
-Accurately detect fraud
-Minimize false negatives (missed frauds)
-Improve transaction security
-**🏗️ Project Architecture**
-Raw Transaction Data
-        ↓
-Data Preprocessing
-(Missing Values, Cleaning)
-        ↓
-Feature Scaling
-(StandardScaler)
-        ↓
-Handling Imbalance
-(SMOTE / Undersampling)
-        ↓
-Model Training
-(Logistic Regression / Random Forest)
-        ↓
-Model Evaluation
-(Precision, Recall, ROC-AUC)
-        ↓
-Fraud Detection Output
-(Fraud / Non-Fraud)
-**📊 Dataset**
-Contains anonymized credit card transactions
-Features include transaction amount, time, and encoded variables
-Highly imbalanced dataset (fraud cases are very low)
-**⚙️ Approach**
-1. Data Preprocessing
-Cleaned dataset
-Checked for missing values
-2. Feature Scaling
-Normalized transaction data for better model performance
-3. Handling Imbalance
-Applied SMOTE / undersampling techniques
-4. Model Training
-Trained classification models:
-Logistic Regression
-Random Forest
-5. Model Evaluation
-Used metrics:
-Precision
-Recall
-F1-score
-ROC-AUC
-**📈 Results**
-Successfully identified fraudulent transactions
-Achieved high recall to detect maximum fraud cases
-Reduced false negatives significantly
-**🚀 Features**
-End-to-end ML pipeline
-Handles imbalanced data
-Multiple model comparison
-Real-world financial use case
-**🛠️ Tech Stack**
-Python
-Pandas, NumPy
-Scikit-learn
-Matplotlib, Seaborn
-**▶️ How to Run**
-pip install -r requirements.txt
-python main.py
+## Improved workflow
+
+1. Load `creditcard.csv` and inspect class balance.
+2. Split the data using stratification before any resampling.
+3. Standardize time and amount features for Logistic Regression.
+4. Apply SMOTE only within the training pipeline.
+5. Compare Logistic Regression + SMOTE with a class-weighted Random Forest.
+6. Report average precision, ROC-AUC, precision, recall, and F1.
+7. Select a demonstration threshold on a validation subset and evaluate once on the untouched test set.
+
+## Dataset
+
+Download the anonymized Credit Card Fraud Detection dataset (commonly distributed as `creditcard.csv`) and place it beside the notebook. The dataset is not included here.
+
+## Run
+
+Open `Fraud_Detection_Imbalanced_Evaluation.ipynb` in Jupyter or Colab and run the installation cell followed by all remaining cells.
+
+## Tools
+
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, imbalanced-learn.
+
+## Notes
+
+Accuracy alone is misleading for rare-event detection. Review precision and recall together and choose thresholds based on investigation capacity and the cost of missed fraud. The example threshold maximizes validation F1; it is not a production policy. This project is educational, not a deployed fraud detection service.
